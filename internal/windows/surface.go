@@ -730,7 +730,10 @@ func cursorHandle(c platform.Cursor) uintptr {
 }
 
 // imeEnabled reports whether to associate the window's IMM context.
-// Password fields still receive the layout's characters through WM_CHAR.
+// Without input methods, the window has no input context: keys type the
+// layout's characters, as WM_CHAR, as winit's do. A password field
+// (Traits.Secure) has none either, so no candidate window shows what is
+// typed in it.
 func imeEnabled(t platform.TextInputState) bool {
 	return t.Active && !t.NoInputMethod && !t.Traits.Secure
 }
